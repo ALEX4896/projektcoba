@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comments • ProjektCoba</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">PC</div>
+        <div>
+          <div class="title">Comments</div>
+          <div class="subtitle">User feedback & discussion</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn secondary" onclick="location.href='index.html'">Back</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="sidebar card">
+        <nav class="nav">
+          <a href="index.html"><span class="dot"></span>Overview</a>
+          <a href="chat.html"><span class="dot"></span>Chat</a>
+          <a href="login.html"><span class="dot"></span>Login</a>
+          <a href="register.html"><span class="dot"></span>Register</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <section class="card">
+          <div class="header-row">
+            <div>
+              <div class="h1">Public comments</div>
+              <div class="h2">Post and view comments</div>
+            </div>
+          </div>
+
+          <form id="commentForm" class="form" onsubmit="return false;">
+            <label for="name">Name</label>
+            <input id="name" class="input" placeholder="Name or email" />
+
+            <label for="comment">Comment</label>
+            <textarea id="comment" class="input" placeholder="Tulis komentar..."></textarea>
+
+            <div class="row">
+              <button id="postBtn" class="btn">Post comment</button>
+              <button class="btn secondary" onclick="loadComments()" type="button">Refresh</button>
+            </div>
+
+            <div id="feedback" class="note"></div>
+          </form>
+
+          <div id="list" style="margin-top:14px"></div>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+<script>
+  const apiBase = 'http://localhost:3000';
+  const list = document.getElementById('list');
+  const feedback = document.getElementById('feedback');
+
+  async function loadComments() {
+    try {
+      const res = await fetch(apiBase + '/comment');
+      const data = await res.json();
+      renderComments(data);
+    } catch (err) {
+      list.innerHTML = '<div class="small center">Gagal memuat komentar.</div>';
+      console.error(err);
+    }
+  }
+
+  function renderComments(items) {
+    if (!items || !items.length) {
+      list.innerHTML = '<div class="small center">Belum ada komentar.</div>';
+      return;
+    }
+    const html = items
+      .map(
+        (it) => `
+        <div class="card" style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">${escapeHtml(it.name || 'Anon')}</div>
+            <div class="small">${new Date(it.date).toLocaleString()}</div>
+          </div>
+          <div style="margin-top:8px">${escapeHtml(it.comment || '')}</div>
+        </div>`
+      )
+      .join('');
+    list.innerHTML = html;
+  }
+
+  function escapeHtml(s) {
+    if (!s) return '';
+    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // =============================
+  // ⬇⬇ PERBAIKAN UTAMA DI SINI ⬇⬇
+  // =============================
+
+  document.getElementById('postBtn').addEventListener('click', async () => {
+    const token = localStorage.getItem('pc_token'); // token login
+
+    if (!token) {
+      feedback.textContent = 'Anda harus login sebelum mengirim komentar.';
+      return;
+    }
+
+    const comment = document.getElementById('comment').value.trim();
+    feedback.textContent = '';
+
+    if (!comment) {
+      feedback.textContent = 'Komentar kosong.';
+      return;
+    }
+
+    try {
+      const res = await fetch(apiBase + '/comment', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({ comment })
+      });
+
+      const data = await res.json();
+
+      if (data.error) {
+        feedback.textContent = data.error;
+        return;
+      }
+
+      document.getElementById('comment').value = '';
+      loadComments();
+    } catch (err) {
+      feedback.textContent = 'Gagal mengirim komentar.';
+      console.error(err);
+    }
+  });
+
+  loadComments();
+</script>
+
+</body>
+</html>

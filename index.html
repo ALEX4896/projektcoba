@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard • ProjektCoba</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">PC</div>
+        <div>
+          <div class="title">ProjektCoba</div>
+          <div class="subtitle">Admin dashboard & user portal</div>
+        </div>
+      </div>
+      <div class="note">
+        <span id="user-email" class="small"></span>
+        <button id="logoutBtn" class="btn secondary" style="margin-left:12px">Logout</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="sidebar card">
+        <nav class="nav">
+          <a href="index.html"><span class="dot"></span>Overview</a>
+          <a href="chat.html"><span class="dot"></span>Chat</a>
+          <a href="comment.html"><span class="dot"></span>Comments</a>
+          <a href="login.html"><span class="dot"></span>Login</a>
+          <a href="register.html"><span class="dot"></span>Register</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <section class="card">
+          <div class="header-row">
+            <div>
+              <div class="h1">Welcome to ProjektCoba</div>
+              <div class="h2">A simple corporate-styled user management & messaging demo</div>
+            </div>
+            <div>
+              <button class="btn" onclick="location.href='chat.html'">Open Chat</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+            <div style="flex:1;min-width:260px" class="card">
+              <div style="font-weight:700">Active features</div>
+              <ul class="small" style="margin-top:8px">
+                <li>Register / Login (bcrypt hashed)</li>
+                <li>Chat message posting & listing</li>
+                <li>Comments posting & listing</li>
+              </ul>
+            </div>
+
+            <div style="flex:1;min-width:260px" class="card">
+              <div style="font-weight:700">Quick actions</div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <button class="btn" onclick="location.href='register.html'">Create account</button>
+                <button class="btn secondary" onclick="location.href='login.html'">Sign in</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer">
+            Tips: gunakan <code>register.html</code> untuk membuat akun baru lalu login untuk mencoba fitur chat/comment.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // show logged-in email if exists (simple client-side session)
+    const email = localStorage.getItem('pc_user_email');
+    if(email) document.getElementById('user-email').textContent = email;
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem('pc_user_email');
+      location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

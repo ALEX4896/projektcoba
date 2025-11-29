@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register • ProjektCoba</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">PC</div>
+        <div>
+          <div class="title">Create Account</div>
+          <div class="subtitle">Secure registration</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn secondary" onclick="location.href='login.html'">Already have account</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card form">
+        <label for="email">Email</label>
+        <input id="email" class="input" type="email" placeholder="name@company.com" required />
+
+        <label for="password">Password</label>
+        <input id="password" class="input" type="password" placeholder="Minimum 8 characters" required />
+
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" class="input" type="password" placeholder="Repeat password" required />
+
+        <div class="row">
+          <button id="registerBtn" class="btn">Create account</button>
+          <button class="btn secondary" onclick="location.href='index.html'">Back</button>
+        </div>
+
+        <div id="feedback" class="note"></div>
+      </section>
+    </main>
+  </div>
+
+ <script>
+const apiBase = 'http://localhost:3000';
+
+document.getElementById('registerBtn').addEventListener('click', async () => {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirm').value;
+  const feedback = document.getElementById('feedback');
+
+  feedback.textContent = '';
+
+  if(!email || !password || !confirm){
+    feedback.textContent = 'Semua kolom wajib diisi.';
+    return;
+  }
+
+  if(password !== confirm){
+    feedback.textContent = 'Password tidak sama.';
+    return;
+  }
+
+  try {
+    const res = await fetch(apiBase + '/register', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if(data.error){
+      feedback.textContent = data.error;
+    } else {
+      feedback.textContent = 'Registrasi berhasil! Silahkan login.';
+      setTimeout(() => location.href='login.html', 800);
+    }
+
+  } catch(err){
+    console.error(err);
+    feedback.textContent = 'Terjadi kesalahan jaringan.';
+  }
+});
+</script>
+
+</body>
+</html>

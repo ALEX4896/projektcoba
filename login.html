@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login • ProjektCoba</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">PC</div>
+        <div>
+          <div class="title">Sign In</div>
+          <div class="subtitle">Access your account</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn secondary" onclick="location.href='register.html'">Create account</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card form">
+        <label for="email">Email</label>
+        <input id="email" class="input" type="email" placeholder="name@company.com" required />
+
+        <label for="password">Password</label>
+        <input id="password" class="input" type="password" placeholder="Your password" required />
+
+        <div class="row">
+          <button id="loginBtn" class="btn">Sign in</button>
+          <button class="btn secondary" onclick="location.href='index.html'">Back</button>
+        </div>
+
+        <div id="feedback" class="note"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    
+   // login script (replace existing)
+const apiBase = 'http://localhost:3000';
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const feedback = document.getElementById('feedback');
+  feedback.textContent = '';
+
+  if(!email || !password){ feedback.textContent = 'Email dan password wajib diisi.'; return; }
+
+  try {
+    const res = await fetch(apiBase + '/login', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if(data.error){
+      feedback.textContent = data.error;
+    } else {
+      // simpan token + email + role
+      localStorage.setItem('pc_user_email', data.email);
+      localStorage.setItem('pc_token', data.token);
+      localStorage.setItem('pc_user_role', data.role || 'user');
+      feedback.textContent = 'Login sukses. Mengarahkan ke dashboard...';
+      setTimeout(()=> location.href='index.html', 600);
+    }
+  } catch(err){
+    console.error(err);
+    feedback.textContent = 'Terjadi kesalahan jaringan.';
+  }
+});
+
+  </script>
+  
+</body>
+</html>

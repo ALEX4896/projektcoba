@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel • ProjektCoba</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">PC</div>
+        <div>
+          <div class="title">Admin Panel</div>
+          <div class="subtitle">Dashboard • User • Chat • Comments</div>
+        </div>
+      </div>
+
+      <div>
+        <button class="btn secondary" onclick="location.href='index.html'">Back</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="sidebar card">
+        <nav class="nav">
+          <a href="#" onclick="showTab('users')">Users</a>
+          <a href="#" onclick="showTab('messages')">Messages</a>
+          <a href="#" onclick="showTab('comments')">Comments</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <!-- USERS -->
+        <section id="users" class="card tab">
+          <h2>Daftar User</h2>
+          <table class="table" id="userTable">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- MESSAGES -->
+        <section id="messages" class="card tab" style="display:none">
+          <h2>Chat Messages</h2>
+          <table class="table" id="msgTable">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Pesan</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- COMMENTS -->
+        <section id="comments" class="card tab" style="display:none">
+          <h2>Comments</h2>
+          <table class="table" id="commentTable">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Komentar</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/admin.js"></script>
+</body>
+</html>
